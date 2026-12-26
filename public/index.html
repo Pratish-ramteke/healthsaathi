@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealthSaathi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <strong>HealthSaathi</strong>
+    <label>Language <select id="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></label>
+    <label>City <select id="city"><option>Pune</option><option>Mumbai</option><option>Nagpur</option><option>Nashik</option></select></label>
+    <button id="logoutButton">Log out</button>
+  </header>
+  <div class="layout">
+    <aside>
+      <h2>Past chats</h2>
+      <button id="newChatButton">New chat</button>
+      <div id="historyList" class="stack"></div>
+    </aside>
+    <section>
+      <h2 id="chatTitle">Select a member</h2>
+      <div id="messages" aria-live="polite"></div>
+      <p id="chatError" class="error" role="alert" hidden></p>
+      <div id="fileInfo" class="row" hidden><span id="fileName" class="grow"></span><button id="removeFileButton" type="button">Remove file</button></div>
+      <form id="chatForm" class="row">
+        <button id="micButton" type="button" aria-label="Speak">🎤</button>
+        <button id="fileButton" type="button" aria-label="Attach file">📎</button>
+        <input id="fileInput" type="file" hidden>
+        <input id="messageInput" class="grow" placeholder="Ask a health question" aria-label="Your question">
+        <button class="primary">Send</button>
+      </form>
+      <small>General guidance only, not a diagnosis. In an emergency call 108.</small>
+    </section>
+    <aside>
+      <h2>Family members</h2>
+      <div id="memberList"></div>
+      <button id="addMemberButton">+ Add member</button>
+      <form id="memberForm" class="stack" hidden>
+        <input id="memberName" placeholder="Name" aria-label="Name" required>
+        <input id="memberAge" type="number" min="0" max="120" placeholder="Age (optional)" aria-label="Age">
+        <select id="memberRelation" aria-label="Relation"><option>Self</option><option>Mother</option><option>Father</option><option>Spouse</option><option>Child</option><option>Other</option></select>
+        <label><input type="checkbox" required> I have consent to save this member's health chats.</label>
+        <button class="primary">Save member</button>
+      </form>
+    </aside>
+  </div>
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

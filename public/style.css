@@ -1,0 +1,23 @@
+:root { --teal:#0f5c5c; --light:#e9f3f2; --bg:#f8faf9; --line:#d5d9d8; --text:#191c1c; --red:#ba1a1a; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; font:16px/1.6 "Noto Sans Devanagari",sans-serif; background:var(--bg); color:var(--text); }
+input, select, button { font:inherit; padding:8px 14px; min-height:44px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--text); }
+button { cursor:pointer; }
+.primary { background:var(--teal); color:#fff; border-color:var(--teal); }
+.selected { background:var(--light); border-color:var(--teal); }
+.error { color:var(--red); }
+.login { max-width:400px; margin:10vh auto; padding:32px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+.login form, .stack { display:flex; flex-direction:column; gap:10px; }
+header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 20px; background:#fff; border-bottom:1px solid var(--line); }
+header strong { margin-right:auto; font-size:22px; color:var(--teal); }
+.layout { display:grid; grid-template-columns:22% 56% 22%; height:calc(100vh - 65px); }
+aside, section { padding:16px; overflow-y:auto; }
+aside { border-right:1px solid var(--line); }
+section { display:flex; flex-direction:column; background:#fff; border-right:1px solid var(--line); }
+#messages { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+.message { max-width:75%; padding:10px 14px; border:1px solid var(--line); border-radius:12px; }
+.message.user { align-self:flex-end; background:var(--teal); color:#fff; }
+.row { display:flex; gap:8px; margin-bottom:8px; }
+.row .grow { flex:1; min-width:0; text-align:left; }
+@media (max-width:800px) { .layout { grid-template-columns:1fr; height:auto; } section { order:-1; min-height:70vh; } }
